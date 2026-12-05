@@ -1,0 +1,15 @@
+services:
+  dev:
+    build: .
+    image: vcan-vehicle-dev
+    container_name: vcan-vehicle
+    network_mode: host        # share the host's vcan0
+    cap_add:
+      - NET_ADMIN
+    user: "1000:1000"         # same user id as on the host (see note below)
+    volumes:
+      - .:/workspace          # project folder, editable from the host
+    working_dir: /workspace
+    tty: true
+    stdin_open: true
+    command: sleep infinity   # keep it running; open shells with docker exec
