@@ -1,0 +1,22 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_: EngineECU WheelSpeedECU Logger
+
+BO_ 256 EngineStatus: 3 EngineECU
+ SG_ EngineSpeed : 0|16@1+ (1,0) [0|8000] "rpm" Logger
+ SG_ CoolantTemp : 16|8@1+ (1,-40) [-40|215] "degC" Logger
+
+BO_ 512 WheelSpeeds: 8 WheelSpeedECU
+ SG_ WheelSpeedFL : 0|16@1+ (0.01,0) [0|300] "km/h" Logger
+ SG_ WheelSpeedFR : 16|16@1+ (0.01,0) [0|300] "km/h" Logger
+ SG_ WheelSpeedRL : 32|16@1+ (0.01,0) [0|300] "km/h" Logger
+ SG_ WheelSpeedRR : 48|16@1+ (0.01,0) [0|300] "km/h" Logger
+
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 65535;
+BA_DEF_DEF_ "GenMsgCycleTime" 0;
+BA_ "GenMsgCycleTime" BO_ 256 100;
+BA_ "GenMsgCycleTime" BO_ 512 50;
